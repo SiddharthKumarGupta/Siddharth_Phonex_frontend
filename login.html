@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beautiful Form Page</title>
+
+  <!-- Bootstrap 4.4.1 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1492724441997-5dc865305da7') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .form-container {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+      color: #fff;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+
+    label {
+      font-weight: 500;
+    }
+
+    .form-control {
+      border-radius: 10px;
+    }
+
+    .btn-primary {
+      border-radius: 25px;
+      width: 100%;
+      padding: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+
+    .form-check-label {
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="form-container">
+  <h2>Registration Form</h2>
+
+  <form  id="loginForm">>
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label>First Name</label>
+        <input type="text" class="form-control" id="username" placeholder="Username" required>
+      </div>
+
+      <div class="form-group col-md-6">
+        <label>Last Name</label>
+        <input type="text" class="form-control" placeholder="Enter Last Name" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Username</label>
+      <div class="input-group">
+        <div class="input-group-prepend">
+          <span class="input-group-text">@</span>
+        </div>
+        <input type="text" class="form-control" id="username" placeholder="Username" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>City</label>
+      <input type="text" class="form-control" placeholder="Enter City" required>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group col-md-6">
+        <label>State</label>
+        <select class="form-control" required>
+          <option selected disabled>Choose...</option>
+          <option>California</option>
+          <option>Texas</option>
+          <option>New York</option>
+        </select>
+      </div>
+
+      <div class="form-group col-md-6">
+        <label>Zip Code</label>
+        <input type="text" class="form-control" placeholder="Zip Code" required>
+      </div>
+    </div>
+
+    <div class="form-group form-check">
+      <input type="checkbox" class="form-check-input" required>
+      <label class="form-check-label">Agree to terms and conditions</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </>
+</div>
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    // If already logged in → go to shop
+    if(localStorage.getItem("user")){
+        window.location.href = "shop.html";
+    }
+
+    const form = document.getElementById("loginForm");
+
+    form.addEventListener("submit", function(e){
+        e.preventDefault();
+
+        const username = document.getElementById("username").value.trim();
+
+        if(username === ""){
+            alert("Please enter username!");
+            return;
+        }
+
+        // Save user
+        localStorage.setItem("user", username);
+
+        alert("Registration Successful!");
+
+        // Redirect to shop page
+        window.location.href = "shop.html";
+    });
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>siddharthPhonex</title>
+    
+    <link rel="stylesheet" href="phones.css"/>
+    <link rel="truncatechars_html" href="login.html"/>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <script src="script.js" defer></script>
+<body>
+  <!--header -->
+        <nav class="Nav Nav-default nav-inverse nav-fixed-top">
+            <div class="logo">siddharthPhonex</div>
+            <div class="search-bar">
+              <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+              <button class="btn btn-success" onclick="searchProduct()">Search</button>
+            </div>
+            <div class="user-actions">
+              <a href="login.html" id="loginBtn" class="btn btn-primary btn-sm">Login/Register</a>
+              <a href="#" id="cartBtn" class="btn btn-warning btn-sm">
+              🛒 <span id="cartCount" class="cart-count">0</span>
+               </a>
+            </div>
+            <div class="theme-toggle" id="theme-toggle">
+             <i class="fa-solid fa-circle-half-stroke"></i>
+            </div>
+
+        </nav>
+
+          
+        <nav class="slide">
+            <nav class="top-nav">
+            <h2 class="logo">Shop</h2>
+            <ul>
+              <li><a href="#"><i class="fas fa-mobile-alt"></i> Mobiles</a></li>
+              <li><a href="#"><i class="fas fa-tablet-alt"></i> Tablets</a></li>
+              <li><a href="#"><i class="fas fa-headphones"></i> Accessories</a></li>
+              <li><a href="#"><i class="fas fa-laptop"></i> Laptops</a></li>
+              <li><a href="#"><i class="fas fa-tv"></i> TV's</a></li>
+            </ul>
+          </nav>
+
+          <main>
+            <!-- Apple Style Hero Banner -->
+            <section class="hero-banner">
+
+             <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?q=80&w=2000" alt="iPhone 16 Pro">
+
+             <div class="hero-overlay"></div>
+
+             <div class="hero-content">
+             <h1>iPhone 16 Pro</h1>
+               <p class="tagline">Bring an extra sparkle to your festive cheer</p>
+               <p class="offer">₹4000 Instant Cashback | Exchange Bonus ₹6000</p>
+
+              <div class="hero-buttons">
+                
+              <button type="button" onclick="addToCart('iPhone 16 Pro')">
+                      Add to Cart
+              </button>
+              <button class="learn-btn">Learn More</button>
+              </div>
+            </div>
+          </section>
+           <section class="premium-deals">
+            <!--deals-->
+
+  <div class="deal-card">
+    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9" alt="Smartphones">
+    <div class="deal-overlay"></div>
+    <div class="deal-content">
+      <h3>Tablets, Smartphones and More</h3>
+      <button type="button" onclick="addToCart('Tablets')">
+           Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <div class="deal-card">
+    <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=1000" alt="Smart Watches">
+    <div class="deal-overlay"></div>
+    <div class="deal-content">
+      <h3>Catch Big Deals on Smart Watches</h3>
+      <button type="button" onclick="addToCart('Smart Watches')">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <div class="deal-card">
+    <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04" alt="Laptop">
+    <div class="deal-overlay"></div>
+    <div class="deal-content">
+      <h3>Premium Laptops Collection</h3>
+      <button type="button" onclick="addToCart('Premium Laptops')">
+            Add to Cart
+      </button>
+    </div>
+  </div>
+
+</section>
+            
+                <!-- Latest Laptops Section -->
+               <section class="latest-laptops">
+  <h2><i class="fa-solid fa-laptop"></i> Latest Laptops</h2>
+
+  <div class="filter">
+    <span><i class="fa-solid fa-filter"></i> Price Under</span>
+    <button>40K</button>
+    <button>50K</button>
+    <button>50K+</button>
+  </div>
+
+  <div class="laptop-carousel">
+
+    <!-- HP 14s -->
+    <div class="laptop-card">
+      <div class="wishlist"><i class="fa-regular fa-heart"></i></div>
+      <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300" alt="HP 14s">
+      <p class="category"><i class="fa-solid fa-laptop"></i> Laptops</p>
+      <h3>HP 14s Core i5</h3>
+
+      <div class="rating">
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star-half-stroke"></i>
+        <i class="fa-regular fa-star"></i>
+        <span>(3.8)</span>
+      </div>
+
+      <div class="price">
+        <span class="new-price">₹42,999</span>
+        <span class="old-price">₹49,999</span>
+      </div>
+
+      <button class="cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+      </button>
+    </div>
+
+    <!-- Lenovo IdeaPad 3 -->
+    <div class="laptop-card">
+      <div class="wishlist"><i class="fa-regular fa-heart"></i></div>
+      <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500" alt="Lenovo IdeaPad 3">
+      <p class="category"><i class="fa-solid fa-laptop"></i> Laptops</p>
+      <h3>Lenovo IdeaPad 3</h3>
+
+      <div class="rating">
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-regular fa-star"></i>
+        <span>(4.0)</span>
+      </div>
+
+      <div class="price">
+        <span class="new-price">₹49,999</span>
+        <span class="old-price">₹59,999</span>
+      </div>
+
+      <button class="cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+      </button>
+    </div>
+
+    <!-- HP Pavilion Core i5 -->
+    <div class="laptop-card">
+      <div class="wishlist"><i class="fa-regular fa-heart"></i></div>
+      <span class="discount">-22%</span>
+      <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300" alt="HP Pavilion">
+      <p class="category"><i class="fa-solid fa-laptop"></i> Laptops</p>
+      <h3>HP Pavilion Core i5</h3>
+
+      <div class="rating">
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <span>(4.8)</span>
+      </div>
+
+      <div class="price">
+        <span class="new-price">₹55,999</span>
+        <span class="old-price">₹71,999</span>
+      </div>
+
+      <button class="cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+      </button>
+    </div>
+        <!-- HP Pavilion Core i5 -->
+    <div class="laptop-card">
+      <div class="wishlist"><i class="fa-regular fa-heart"></i></div>
+      <span class="discount">-22%</span>
+      <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300" alt="HP Pavilion">
+      <p class="category"><i class="fa-solid fa-laptop"></i> Laptops</p>
+      <h3>HP Pavilion Core i5</h3>
+
+      <div class="rating">
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <span>(4.8)</span>
+      </div>
+
+      <div class="price">
+        <span class="new-price">₹55,999</span>
+        <span class="old-price">₹71,999</span>
+      </div>
+
+      <button class="cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+      </button>
+    </div>
+
+
+    <!-- HP 14 Pavilion -->
+    <div class="laptop-card">
+      <div class="wishlist"><i class="fa-regular fa-heart"></i></div>
+      <span class="discount">-4%</span>
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=300" alt="HP 14 Pavilion">
+      <p class="category"><i class="fa-solid fa-laptop"></i> Laptops</p>
+      <h3>HP 14 Pavilion</h3>
+
+      <div class="rating">
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i>
+        <i class="fa-regular fa-star"></i>
+        <i class="fa-regular fa-star"></i>
+        <span>(3.5)</span>
+      </div>
+
+      <div class="price">
+        <span class="new-price">₹46,999</span>
+        <span class="old-price">₹48,999</span>
+      </div>
+
+      <button class="cart-btn">
+        <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!--footer-->
+       <footer class="apple-footer">
+
+  <div class="footer-container">
+
+    <!-- Brand -->
+    <div class="footer-brand">
+      <h2>TechNest</h2>
+      <p>Premium gadgets. Minimal design. Next-gen technology.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-links">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#">Latest Laptops</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Deals</a></li>
+        <li><a href="#">Support</a></li>
+      </ul>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-links">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="footer-newsletter">
+      <h4>Stay Updated</h4>
+      <p>Get premium tech updates and exclusive offers.</p>
+      <div class="newsletter-box">
+        <input type="email" placeholder="Enter your email">
+        <button><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Section -->
+  <div class="footer-bottom">
+    <div class="social-icons">
+      <i class="fa-brands fa-facebook-f"></i>
+      <i class="fa-brands fa-instagram"></i>
+      <i class="fa-brands fa-twitter"></i>
+      <i class="fa-brands fa-linkedin-in"></i>
+    </div>
+    <p>© 2026 TechNest. Designed with ❤️ in India.</p>
+  </div>
+
+</footer>
+<!--java script strt here-->
+<script src="shop.js" defer></script>
+
+               
+         
+ </main>
+</body>
+</html>

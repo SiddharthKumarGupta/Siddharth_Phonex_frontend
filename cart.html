@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Flipkart Style Cart</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#f1f3f6;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:40px auto;
+    display:flex;
+    gap:20px;
+}
+
+/* ✅ Updated Cart Section */
+.cart-section{
+    flex:2;
+    position:relative;
+    border-radius:8px;
+    overflow:hidden;
+    color:white;
+    min-height:400px;
+}
+
+/* Video background */
+.bg-video{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:0;
+}
+
+/* Dark overlay */
+.video-overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    z-index:1;
+}
+
+/* Content above video */
+.cart-content{
+    position:relative;
+    z-index:2;
+}
+
+/* Glass cart items */
+.cart-item{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(8px);
+    border-radius:8px;
+    padding:15px;
+    margin-bottom:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* 🎥 Background Video */
+.bg-video{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:0;
+}
+
+/* Dark overlay */
+.video-overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    z-index:1;
+}
+
+/* Cart content above video */
+.cart-content{
+    position:relative;
+    z-index:2;
+}
+
+/* Summary section stays normal */
+.summary-section{
+    flex:1;
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    height:fit-content;
+}
+
+.cart-item{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(8px);
+    border-radius:8px;
+    padding:15px;
+    margin-bottom:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.cart-item button{
+    padding:5px 10px;
+    border:none;
+    cursor:pointer;
+}
+
+.qty-btn{
+    background:#ddd;
+}
+
+.remove-btn{
+    background:#ff4d4d;
+    color:white;
+}
+
+.checkout-btn{
+    width:100%;
+    padding:12px;
+    background:#fb641b;
+    color:white;
+    border:none;
+    margin-top:20px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.hidden{
+    display:none;
+}
+
+.success{
+    text-align:center;
+    padding:50px;
+    background:white;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="mainPage">
+<div class="container">
+
+<!-- ✅ CART SECTION WITH VIDEO INSIDE -->
+<div class="cart-section">
+
+    <!-- 🎥 Background Video -->
+    <video autoplay muted loop playsinline class="bg-video">
+        <source src="https://cdn.coverr.co/videos/coverr-shopping-online-5173/1080p.mp4" type="video/mp4">
+    </video>
+
+    <!-- Dark Overlay -->
+    <div class="video-overlay"></div>
+
+    <!-- Content -->
+    <div class="cart-content">
+        <h2>🛒 Your Cart</h2>
+        <div id="cartItems"></div>
+    </div>
+
+</div>
+
+<!-- SUMMARY SECTION -->
+<div class="summary-section">
+    <h3>Price Details</h3>
+    <div id="priceDetails"></div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Payment</button>
+</div>
+
+</div>
+</div>
+
+<!-- PAYMENT SECTION -->
+<div id="paymentPage" class="hidden container">
+    <div class="summary-section">
+        <h2>💳 Payment Details</h2>
+        <input type="text" id="cardName" placeholder="Card Holder Name"><br><br>
+        <input type="text" id="cardNumber" placeholder="Card Number"><br><br>
+        <button class="checkout-btn" onclick="makePayment()">Pay Now</button>
+    </div>
+</div>
+
+<!-- SUCCESS PAGE -->
+<div id="successPage" class="hidden success">
+    <h2>✅ Order Placed Successfully!</h2>
+    <p id="orderMsg"></p>
+    <button onclick="goHome()">Back to Shop</button>
+</div>
+
+<script>
+
+// 🔐 Fake login check
+if(!localStorage.getItem("user")){
+    localStorage.setItem("user","demoUser");
+}
+
+// 🛒 Sample Cart Data
+if(!localStorage.getItem("cart")){
+    localStorage.setItem("cart", JSON.stringify([
+        {
+            name:"iPhone 16 Pro",
+            price:79999,
+            quantity:1,
+            image:"https://images.unsplash.com/photo-1603791440384-56cd371ee9a7"
+        },
+        {
+            name:"AirPods Pro",
+            price:24999,
+            quantity:1,
+            image:"https://images.unsplash.com/photo-1585386959984-a4155224a1ad"
+        }
+    ]));
+}
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let cartItems = document.getElementById("cartItems");
+let priceDetails = document.getElementById("priceDetails");
+
+function displayCart(){
+    cartItems.innerHTML = "";
+    let subtotal = 0;
+
+    cart.forEach((item,index)=>{
+        subtotal += item.price * item.quantity;
+
+        let div = document.createElement("div");
+        div.className = "cart-item";
+
+        div.innerHTML = `
+    <div style="display:flex; gap:15px; align-items:center;">
+        <img src="${item.image}" width="70" height="70" style="border-radius:8px; object-fit:cover;">
+        <div>
+            <strong>${item.name}</strong><br>
+            ₹${item.price}
+        </div>
+    </div>
+    <div>
+        <button class="qty-btn" onclick="decreaseQty(${index})">-</button>
+        ${item.quantity}
+        <button class="qty-btn" onclick="increaseQty(${index})">+</button>
+        <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+    </div>
+`;
+
+        cartItems.appendChild(div);
+    });
+
+    let delivery = subtotal > 50000 ? 0 : 99;
+    let tax = subtotal * 0.18;
+    let total = subtotal + delivery + tax;
+
+    priceDetails.innerHTML = `
+        Subtotal: ₹${subtotal.toFixed(2)} <br>
+        Delivery: ₹${delivery} <br>
+        GST (18%): ₹${tax.toFixed(2)} <br><hr>
+        <strong>Total: ₹${total.toFixed(2)}</strong>
+    `;
+}
+
+function increaseQty(i){ cart[i].quantity++; saveCart(); }
+function decreaseQty(i){ if(cart[i].quantity>1) cart[i].quantity--; saveCart(); }
+function removeItem(i){ cart.splice(i,1); saveCart(); }
+
+function saveCart(){
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+}
+
+function checkout(){
+    if(cart.length===0){
+        alert("Cart is empty!");
+        return;
+    }
+    document.getElementById("mainPage").classList.add("hidden");
+    document.getElementById("paymentPage").classList.remove("hidden");
+}
+
+function makePayment(){
+    let name = document.getElementById("cardName").value;
+    let card = document.getElementById("cardNumber").value;
+
+    if(name==="" || card===""){
+        alert("Enter payment details!");
+        return;
+    }
+
+    document.getElementById("paymentPage").classList.add("hidden");
+    document.getElementById("successPage").classList.remove("hidden");
+
+    let user = localStorage.getItem("user");
+
+    document.getElementById("orderMsg").innerText =
+        "Thank you " + user + "! Confirmation mail sent to " + user + "@gmail.com";
+
+    localStorage.removeItem("cart");
+}
+
+function goHome(){ window.location.reload(); }
+
+displayCart();
+
+</script>
+
+</body>
+</html>
+
+#cd frontend
+#python -m http.server 8000
+#http://localhost:8000/shop.html
